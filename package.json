@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "dev": "vite frontend --config frontend/vite.config.ts",
+    "build": "tsc --project frontend/tsconfig.json --noEmit && vite build frontend --config frontend/vite.config.ts",
+    "preview": "vite preview frontend --config frontend/vite.config.ts"
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.11",
