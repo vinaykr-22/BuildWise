@@ -29,7 +29,7 @@ export default function QuotesPage() {
               <span className="text-sm">{q.builderRating}</span>
             </div>
             <div className="grid grid-cols-3 gap-4 text-sm">
-              <div><span className="text-muted-foreground">Price</span><p className="font-semibold text-foreground">${q.price.toLocaleString()}</p></div>
+              <div><span className="text-muted-foreground">Price</span><p className="font-semibold text-foreground">₹{q.price.toLocaleString('en-IN')}</p></div>
               <div><span className="text-muted-foreground">Timeline</span><p className="font-medium text-foreground">{q.timeline}</p></div>
               <div><span className="text-muted-foreground">AI Score</span><p className="font-medium text-primary">{q.aiScore}%</p></div>
             </div>

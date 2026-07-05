@@ -17,8 +17,8 @@ export default function ProjectDetailsPage() {
         <div className="flex items-center justify-between mb-2"><span className="text-sm font-medium">Overall Progress</span><span className="text-sm font-bold text-primary">{project.progress}%</span></div>
         <div className="w-full bg-muted rounded-full h-3"><div className="bg-primary h-3 rounded-full transition-all" style={{ width: `${project.progress}%` }} /></div>
         <div className="grid grid-cols-3 gap-4 mt-4 text-center">
-          <div><p className="text-lg font-bold text-foreground">${project.budget.toLocaleString()}</p><p className="text-xs text-muted-foreground">Budget</p></div>
-          <div><p className="text-lg font-bold text-foreground">${project.spent.toLocaleString()}</p><p className="text-xs text-muted-foreground">Spent</p></div>
+          <div><p className="text-lg font-bold text-foreground">₹{project.budget.toLocaleString('en-IN')}</p><p className="text-xs text-muted-foreground">Budget</p></div>
+          <div><p className="text-lg font-bold text-foreground">₹{project.spent.toLocaleString('en-IN')}</p><p className="text-xs text-muted-foreground">Spent</p></div>
           <div><p className="text-lg font-bold text-foreground">{project.estimatedEndDate}</p><p className="text-xs text-muted-foreground">Due Date</p></div>
         </div>
       </div>
@@ -34,7 +34,7 @@ export default function ProjectDetailsPage() {
                 {i < project.milestones.length - 1 && <div className={cn("w-0.5 h-12 mt-1", m.status === 'completed' ? "bg-success" : "bg-border")} />}
               </div>
               <div className="flex-1 pb-6">
-                <div className="flex items-center justify-between"><h3 className="font-medium text-foreground">{m.title}</h3>{m.payment && <span className="text-sm font-medium text-foreground">${m.payment.toLocaleString()}</span>}</div>
+                <div className="flex items-center justify-between"><h3 className="font-medium text-foreground">{m.title}</h3>{m.payment && <span className="text-sm font-medium text-foreground">₹{m.payment.toLocaleString('en-IN')}</span>}</div>
                 <p className="text-sm text-muted-foreground">{m.description}</p>
                 <p className="text-xs text-muted-foreground mt-1">Due: {m.dueDate}{m.completedDate ? ` • Completed: ${m.completedDate}` : ''}</p>
               </div>

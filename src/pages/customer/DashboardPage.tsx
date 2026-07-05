@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FolderKanban, FileText, Heart, Bell, Sparkles, DollarSign, ArrowRight, TrendingUp, Star, MapPin, Calendar } from 'lucide-react';
+import { FolderKanban, FileText, Heart, Bell, Sparkles, Crown, ArrowRight, TrendingUp, Star, MapPin, Calendar } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { mockProjects, mockQuotes, mockBuilders, mockNotifications } from '@/mock/data';
+import { cn } from '@/utils/cn';
 
 const fadeUp = { hidden: { opacity: 0, y: 12 }, visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.06, duration: 0.4 } }) };
 
@@ -19,9 +20,18 @@ export default function DashboardPage() {
   return (
     <motion.div initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.06 } } }} className="space-y-6">
       {/* Header */}
-      <motion.div variants={fadeUp} custom={0}>
-        <h1 className="text-2xl font-bold text-foreground">Welcome back, {user?.name?.split(' ')[0]} 👋</h1>
-        <p className="text-muted-foreground">Here's what's happening with your projects.</p>
+      <motion.div variants={fadeUp} custom={0} className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">Welcome back, {user?.name?.split(' ')[0]} 👋</h1>
+            <p className="text-muted-foreground">Here's what's happening with your projects.</p>
+          </div>
+          <Link
+            to="/subscription"
+            className="flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-accent transition-colors"
+          >
+            <Crown className={cn("h-4 w-4", user?.subscription?.plan !== 'free' ? "text-success" : "text-muted-foreground")} />
+            {user?.subscription?.plan === 'free' ? 'Free Plan — Upgrade' : `${user?.subscription?.plan?.charAt(0).toUpperCase()}${user?.subscription?.plan?.slice(1)} Plan`}
+          </Link>
       </motion.div>
 
       {/* Stats Grid */}

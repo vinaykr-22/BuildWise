@@ -5,6 +5,30 @@
 // --- User & Auth ---
 export type UserRole = 'customer' | 'builder' | 'admin';
 
+export type SubscriptionStatus = 'none' | 'active' | 'expired' | 'cancelled';
+export type SubscriptionPlanTier = 'free' | 'pro' | 'business';
+
+export interface UserSubscription {
+  plan: SubscriptionPlanTier;
+  status: SubscriptionStatus;
+  startDate?: string;
+  endDate?: string;
+  autoRenew: boolean;
+}
+
+export interface SubscriptionPlan {
+  id: string;
+  tier: SubscriptionPlanTier;
+  name: string;
+  price: number;
+  period: string;
+  description: string;
+  features: string[];
+  isPopular: boolean;
+  ctaText: string;
+  priceDisplay: string;
+}
+
 export interface User {
   id: string;
   email: string;
@@ -15,6 +39,7 @@ export interface User {
   location?: string;
   createdAt: string;
   isVerified: boolean;
+  subscription?: UserSubscription;
 }
 
 export interface AuthState {

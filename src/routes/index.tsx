@@ -45,6 +45,7 @@ const ProjectDetailsPage = lazy(() => import('@/pages/customer/ProjectDetailsPag
 const ChatPage = lazy(() => import('@/pages/customer/ChatPage'));
 const NotificationsPage = lazy(() => import('@/pages/customer/NotificationsPage'));
 const CustomerSettingsPage = lazy(() => import('@/pages/customer/SettingsPage'));
+const SubscriptionPage = lazy(() => import('@/pages/customer/SubscriptionPage'));
 
 // Builder
 const BuilderDashboard = lazy(() => import('@/pages/builder/DashboardPage'));
@@ -120,6 +121,7 @@ export const router = createBrowserRouter([
       { path: '/chat', element: withProtection(ChatPage, ['customer']) },
       { path: '/notifications', element: withProtection(NotificationsPage, ['customer']) },
       { path: '/settings', element: withProtection(CustomerSettingsPage, ['customer']) },
+      { path: '/subscription', element: withProtection(SubscriptionPage, ['customer']) },
     ],
   },
 

@@ -19,7 +19,7 @@ export default function ProjectsPage() {
             <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
               <span className="flex items-center gap-1"><FolderKanban className="h-3.5 w-3.5" />{p.builderName}</span>
               <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{p.estimatedEndDate}</span>
-              <span className="flex items-center gap-1"><DollarSign className="h-3.5 w-3.5" />${p.budget.toLocaleString()}</span>
+              <span className="flex items-center gap-1"><DollarSign className="h-3.5 w-3.5" />₹{p.budget.toLocaleString('en-IN')}</span>
             </div>
             <div className="w-full bg-muted rounded-full h-2"><div className="bg-primary h-2 rounded-full transition-all" style={{ width: `${p.progress}%` }} /></div>
             <p className="text-xs text-muted-foreground mt-1 text-right">{p.progress}% complete</p>

@@ -10,12 +10,41 @@ export default function BuilderListingPage() {
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [search, setSearch] = useState('');
   const [showFilters, setShowFilters] = useState(false);
+  const [filterLocation, setFilterLocation] = useState('');
+  const [filterSpecialization, setFilterSpecialization] = useState('');
+  const [filterRating, setFilterRating] = useState('');
+  const [sortBy, setSortBy] = useState('');
 
-  const filtered = mockBuilders.filter(b =>
+  let filtered = mockBuilders.filter(b =>
     b.businessName.toLowerCase().includes(search.toLowerCase()) ||
     b.ownerName.toLowerCase().includes(search.toLowerCase()) ||
     b.specializations.some(s => s.toLowerCase().includes(search.toLowerCase()))
   );
+
+  if (filterLocation) {
+    filtered = filtered.filter(b => b.location === filterLocation);
+  }
+  if (filterSpecialization) {
+    filtered = filtered.filter(b => b.specializations.includes(filterSpecialization));
+  }
+  if (filterRating) {
+    const minRating = parseFloat(filterRating);
+    filtered = filtered.filter(b => b.rating >= minRating);
+  }
+  if (sortBy) {
+    filtered = [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case 'rating_desc': return b.rating - a.rating;
+        case 'rating_asc': return a.rating - b.rating;
+        case 'experience_desc': return b.experience - a.experience;
+        case 'projects_desc': return b.projectCount - a.projectCount;
+        case 'price_asc': return (a.minProjectBudget || 0) - (b.minProjectBudget || 0);
+        case 'price_desc': return (b.minProjectBudget || 0) - (a.minProjectBudget || 0);
+        case 'newest': return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        default: return 0;
+      }
+    });
+  }
 
   return (
     <div className="py-12">
@@ -42,10 +71,10 @@ export default function BuilderListingPage() {
 
         {showFilters && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="rounded-xl border border-border bg-card p-4 mb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <select className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">All Locations</option>{LOCATIONS.map(l => <option key={l} value={l}>{l}</option>)}</select>
-            <select className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">All Specializations</option>{SPECIALIZATIONS.map(s => <option key={s} value={s}>{s}</option>)}</select>
-            <select className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">Min Rating</option>{[4.5,4.0,3.5,3.0].map(r => <option key={r} value={r}>⭐ {r}+</option>)}</select>
-            <select className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">Sort By</option>{SORT_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select>
+            <select value={filterLocation} onChange={(e) => setFilterLocation(e.target.value)} className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">All Locations</option>{LOCATIONS.map(l => <option key={l} value={l}>{l}</option>)}</select>
+            <select value={filterSpecialization} onChange={(e) => setFilterSpecialization(e.target.value)} className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">All Specializations</option>{SPECIALIZATIONS.map(s => <option key={s} value={s}>{s}</option>)}</select>
+            <select value={filterRating} onChange={(e) => setFilterRating(e.target.value)} className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">Min Rating</option>{[4.5,4.0,3.5,3.0].map(r => <option key={r} value={r}>⭐ {r}+</option>)}</select>
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="rounded-lg border border-input bg-background px-3 py-2 text-sm"><option value="">Sort By</option>{SORT_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select>
           </motion.div>
         )}
 

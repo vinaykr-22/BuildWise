@@ -13,7 +13,7 @@ export default function DashboardPage() {
     { icon: <Users className="h-5 w-5" />, label: 'Active Leads', value: '12', change: '+3', color: 'text-primary bg-primary/10' },
     { icon: <FileText className="h-5 w-5" />, label: 'Pending Quotes', value: '5', change: '+2', color: 'text-warning bg-warning/10' },
     { icon: <FolderKanban className="h-5 w-5" />, label: 'Active Projects', value: '4', change: '0', color: 'text-success bg-success/10' },
-    { icon: <DollarSign className="h-5 w-5" />, label: 'Revenue (MTD)', value: '$118K', change: '+12%', color: 'text-primary bg-primary/10' },
+    { icon: <DollarSign className="h-5 w-5" />, label: 'Revenue (MTD)', value: '₹9.5L', change: '+12%', color: 'text-primary bg-primary/10' },
     { icon: <Star className="h-5 w-5" />, label: 'Rating', value: '4.9', change: '+0.1', color: 'text-yellow-500 bg-yellow-50 dark:bg-yellow-500/10' },
     { icon: <Eye className="h-5 w-5" />, label: 'Profile Views', value: '910', change: '+11%', color: 'text-purple-500 bg-purple-50 dark:bg-purple-500/10' },
   ];

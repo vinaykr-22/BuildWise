@@ -19,7 +19,7 @@ export default function QuoteComparisonPage() {
           </thead>
           <tbody>
             {[
-              { label: 'Price', render: (q: typeof quotes[0]) => <span className="text-lg font-bold text-foreground">${q.price.toLocaleString()}</span> },
+              { label: 'Price', render: (q: typeof quotes[0]) => <span className="text-lg font-bold text-foreground">₹{q.price.toLocaleString('en-IN')}</span> },
               { label: 'Timeline', render: (q: typeof quotes[0]) => <span className="font-medium text-foreground">{q.timeline}</span> },
               { label: 'Materials', render: (q: typeof quotes[0]) => <span className="text-sm text-muted-foreground">{q.materials}</span> },
               { label: 'Warranty', render: (q: typeof quotes[0]) => <span className="font-medium text-foreground">{q.warranty}</span> },

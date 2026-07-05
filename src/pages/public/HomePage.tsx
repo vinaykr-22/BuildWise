@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Search, ArrowRight, Star, Shield, Zap, Users,
@@ -35,6 +36,16 @@ const howItWorks = [
 
 export default function HomePage() {
   const { loginAs } = useAuthStore();
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearch = () => {
+    if (searchQuery.trim()) {
+      navigate(`/builders?search=${encodeURIComponent(searchQuery.trim())}`);
+    } else {
+      navigate('/builders');
+    }
+  };
 
   return (
     <div className="overflow-hidden">
@@ -78,11 +89,14 @@ export default function HomePage() {
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <input
                     type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                     placeholder="What are you building?"
                     className="w-full rounded-xl border-0 bg-white/95 py-4 pl-12 pr-4 text-gray-900 placeholder-gray-400 shadow-soft-lg focus:ring-2 focus:ring-blue-300 focus:bg-white transition-all"
                   />
                 </div>
-                <button className="flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 font-semibold text-primary-900 shadow-soft-lg hover:bg-blue-50 transition-colors whitespace-nowrap">
+                <button onClick={handleSearch} className="flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 font-semibold text-primary-900 shadow-soft-lg hover:bg-blue-50 transition-colors whitespace-nowrap">
                   <Search className="h-5 w-5" />
                   Find Builders
                 </button>

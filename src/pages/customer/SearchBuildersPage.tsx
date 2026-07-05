@@ -7,7 +7,22 @@ import { LOCATIONS, SPECIALIZATIONS } from '@/constants';
 
 export default function SearchBuildersPage() {
   const [search, setSearch] = useState('');
-  const filtered = mockBuilders.filter(b => b.businessName.toLowerCase().includes(search.toLowerCase()) || b.specializations.some(s => s.toLowerCase().includes(search.toLowerCase())));
+  const [filterLocation, setFilterLocation] = useState('');
+  const [filterSpecialization, setFilterSpecialization] = useState('');
+
+  let filtered = mockBuilders.filter(b =>
+    b.businessName.toLowerCase().includes(search.toLowerCase()) ||
+    b.ownerName.toLowerCase().includes(search.toLowerCase()) ||
+    b.specializations.some(s => s.toLowerCase().includes(search.toLowerCase()))
+  );
+
+  if (filterLocation) {
+    filtered = filtered.filter(b => b.location.includes(filterLocation));
+  }
+  if (filterSpecialization) {
+    filtered = filtered.filter(b => b.specializations.includes(filterSpecialization));
+  }
+
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <h1 className="text-2xl font-bold text-foreground">Search Builders</h1>
@@ -15,8 +30,8 @@ export default function SearchBuildersPage() {
         <div className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" /><input type="text" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name, specialization, location..." className="w-full rounded-xl border border-input bg-background py-2.5 pl-10 pr-4 text-sm" /></div>
       </div>
       <div className="grid sm:grid-cols-2 gap-4">
-        <select className="rounded-xl border border-input bg-background px-3 py-2.5 text-sm"><option value="">All Locations</option>{LOCATIONS.map(l => <option key={l}>{l}</option>)}</select>
-        <select className="rounded-xl border border-input bg-background px-3 py-2.5 text-sm"><option value="">All Specializations</option>{SPECIALIZATIONS.map(s => <option key={s}>{s}</option>)}</select>
+        <select value={filterLocation} onChange={(e) => setFilterLocation(e.target.value)} className="rounded-xl border border-input bg-background px-3 py-2.5 text-sm"><option value="">All Locations</option>{LOCATIONS.map(l => <option key={l} value={l}>{l}</option>)}</select>
+        <select value={filterSpecialization} onChange={(e) => setFilterSpecialization(e.target.value)} className="rounded-xl border border-input bg-background px-3 py-2.5 text-sm"><option value="">All Specializations</option>{SPECIALIZATIONS.map(s => <option key={s} value={s}>{s}</option>)}</select>
       </div>
       <div className="space-y-4">
         {filtered.map(b => (
